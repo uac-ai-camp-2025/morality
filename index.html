@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morality: Subjective vs Objective</title>
+  
+  <!-- Colors & Base Styles -->
+  <style>
+    :root {
+      --pastel-pink: hsl(323, 62%, 81%);
+      --pastel-lavender: hsl(267, 47%, 79%);
+      --pastel-mint: hsl(140, 45%, 80%);
+      --pastel-blue: hsl(208, 100%, 86%);
+      --accent-pink: hsl(315, 100%, 86%);
+      --accent-purple: hsl(270, 58%, 84%);
+      --dusty-purple: hsl(270, 25%, 45%);
+      --soft-gray: hsl(0, 0%, 96%);
+      --text-gray: hsl(213, 18%, 51%);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background-color: #f9fafb;
+      color: #1f2937; 
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+
+    /* Floating particles background */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: float 20s infinite linear;
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Navigation */
+    .navigation { 
+      background: rgba(255, 255, 255, 0.95); 
+      backdrop-filter: blur(20px); 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      right: 0; 
+      z-index: 1000; 
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { 
+      font-size: 1.8rem; 
+      font-weight: 800; 
+      color: #1f2937;
+      text-shadow: none;
+    }
+    .nav-links { display: flex; list-style: none; gap: 2rem; }
+    .nav-links a { 
+      text-decoration: none; 
+      color: #6b7280; 
+      font-weight: 600; 
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+    }
+    .nav-links a:hover { 
+      color: #3b82f6; 
+      background: rgba(59, 130, 246, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero { 
+      background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-lavender) 50%, var(--pastel-mint)); 
+      padding: 10rem 0 6rem; 
+      text-align: center; 
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      pointer-events: none;
+    }
+    .hero h1 { 
+      font-size: 4.5rem; 
+      font-weight: 900; 
+      margin-bottom: 2rem; 
+      font-family: 'Playfair Display', serif;
+      text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      animation: slideInUp 1s ease-out;
+    }
+    .hero p { 
+      font-size: 1.5rem; 
+      max-width: 600px; 
+      margin: 0 auto 3rem; 
+      opacity: 0.95;
+      animation: slideInUp 1s ease-out 0.3s both;
+    }
+    .cta-button { 
+      background: rgba(255, 255, 255, 0.15); 
+      color: white; 
+      padding: 1rem 3rem; 
+      border: 2px solid rgba(255, 255, 255, 0.4); 
+      border-radius: 50px; 
+      font-weight: 700; 
+      text-decoration: none; 
+      transition: all 0.4s ease;
+      font-size: 1.1rem;
+      animation: slideInUp 1s ease-out 0.6s both;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    .cta-button:hover { 
+      background: rgba(255, 255, 255, 0.25); 
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    
+    @keyframes slideInUp {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Quote */
+    .quote-section { 
+      padding: 6rem 0; 
+      background: white; 
+      text-align: center;
+      position: relative;
+      margin: 0;
+      border-radius: 0;
+    }
+    .quote-section::before {
+      content: '"';
+      position: absolute;
+      top: -2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 8rem;
+      color: var(--pastel-lavender);
+      font-family: 'Playfair Display', serif;
+      opacity: 0.3;
+    }
+    .quote-section blockquote { 
+      font-size: 2.2rem; 
+      font-style: italic; 
+      color: #4b5563; 
+      margin-bottom: 2rem; 
+      font-family: 'Playfair Display', serif;
+      position: relative;
+      z-index: 2;
+    }
+    .quote-section .author { 
+      font-size: 1.2rem; 
+      color: var(--text-gray);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section { padding: 5rem 0; }
+    .section-title { font-size: 3rem; font-weight: 800; text-align: center; margin-bottom: 1.5rem; color: white; }
+    .section-subtitle { font-size: 1.25rem; text-align: center; max-width: 800px; margin: 0 auto 4rem; opacity: 0.9; color: white; }
+
+    /* Subjective */
+    .subjective-section { background: linear-gradient(135deg, var(--pastel-pink), var(--accent-pink)); }
+
+    /* Objective */
+    .objective-section { background: linear-gradient(135deg, var(--pastel-blue), #93c5fd); }
+
+    /* Cards */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; }
+    .card { 
+      background: rgba(255, 255, 255, 0.95); 
+      padding: 2.5rem; 
+      border-radius: 1.5rem; 
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1); 
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pastel-pink), var(--pastel-blue));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+    .card:hover { 
+      transform: translateY(-10px) scale(1.02); 
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .card-icon { 
+      width: 4.5rem; 
+      height: 4.5rem; 
+      border-radius: 50%; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      margin-bottom: 2rem; 
+      font-size: 2.2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    .card:hover .card-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+    .card-icon.pink { background: linear-gradient(135deg, var(--pastel-pink), var(--accent-pink)); }
+    .card-icon.blue { background: linear-gradient(135deg, var(--pastel-blue), #93c5fd); }
+    .card h3 { 
+      font-size: 1.4rem; 
+      font-weight: 700; 
+      margin-bottom: 1.5rem;
+      color: #1f2937;
+    }
+    .card p { 
+      color: var(--text-gray); 
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    /* Comparison */
+    .comparison-section { 
+      background: white; 
+      text-align: center;
+      border-radius: 0;
+      margin: 0;
+    }
+    .comparison-section .section-title { color: #1f2937; text-shadow: none; }
+    .comparison-section .section-subtitle { color: var(--text-gray); }
+    .view-toggle { margin: 2rem 0 4rem; }
+    .toggle-button { 
+      background: linear-gradient(135deg, var(--pastel-lavender), var(--accent-purple)); 
+      color: white; 
+      padding: 1rem 2.5rem; 
+      border: none; 
+      border-radius: 50px; 
+      font-weight: 700; 
+      cursor: pointer; 
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    .toggle-button:hover { 
+      transform: translateY(-3px); 
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; }
+    .comparison-card { 
+      padding: 3rem; 
+      border-radius: 1.5rem; 
+      color: white; 
+      transition: all 0.4s ease;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+    }
+    .comparison-card.subjective { background: linear-gradient(135deg, var(--pastel-pink), var(--accent-pink)); }
+    .comparison-card.objective { background: linear-gradient(135deg, var(--pastel-blue), #93c5fd); }
+    .comparison-card:hover { 
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    /* Conclusion */
+    .conclusion-section { background: linear-gradient(135deg, var(--pastel-lavender), var(--accent-purple)); }
+    .conclusion-section .section-title { color: #000000; text-shadow: none; }
+    .conclusion-section .section-subtitle { color: #000000; opacity: 0.8; }
+
+    /* Footer */
+    .footer { 
+      background: #1f2937; 
+      color: white; 
+      padding: 4rem 0; 
+      text-align: center;
+      border-radius: 0;
+    }
+    .footer p { 
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero p { font-size: 1rem; }
+      .section-title { font-size: 2.5rem; }
+      .quote-section blockquote { font-size: 1.5rem; }
+      .card-grid { grid-template-columns: 1fr; }
+      .comparison-grid { grid-template-columns: 1fr; }
+    }
+
+    .hidden { display: none; }
+  </style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navigation">
+    <div class="container nav-container">
+      <div class="logo">✨ Morality</div>
+      <ul class="nav-links">
+        <li><a href="#subjective">Subjective</a></li>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#comparison">What We Think</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Morality</h1>
+      <p>Is Morality Subjective or Objective?</p>
+      <a href="#subjective" class="cta-button">Start Exploring</a>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="quote-section">
+    <div class="container">
+      <blockquote>"The only way to deal with an unfree world is to become so absolutely free that your very existence is an act of rebellion."</blockquote>
+      <p class="author">— Albert Camus</p>
+    </div>
+  </section>
+
+  <!-- Subjective Section -->
+  <section id="subjective" class="section subjective-section">
+    <div class="container">
+      <h2 class="section-title">Subjective</h2>
+      <p class="section-subtitle">Morality that depends on individual or cultural perspectives.</p>
+      <div class="card-grid">
+        <div class="card"><div class="card-icon pink">🌍</div><h3>Different Cultures, Different Rules</h3><p>People in different cultures often have very different ideas about what's right and wrong. Something that is normal in one place might be seen as bad in another. This suggests that morality depends on where you live and isn't the same everywhere.</p></div>
+        <div class="card"><div class="card-icon pink">💬</div><h3>People Don't Always Agree</h3><p>Even in the same country or community, people can strongly disagree about what's right or wrong. This shows that moral beliefs are often shaped by personal experiences and opinions, not by universal facts.</p></div>
+        <div class="card"><div class="card-icon pink">🧬</div><h3>Where Morality Comes From</h3><p>Some scientists think morality came from human evolution. In the past, behaviors that helped people cooperate and survive were seen as "good." This means morality may have been created by humans to help society work, not because of unchanging rules.</p></div>
+        <div class="card"><div class="card-icon pink">❤️</div><h3>Morality and Feelings</h3><p>Many of our ideas about right and wrong come from emotions like empathy (caring for others) or disgust. Because people's feelings are different, morality can change from person to person.</p></div>
+        <div class="card"><div class="card-icon pink">🔍</div><h3>No Proof of Absolute Morality</h3><p>Unlike science facts, there's no way to test and prove moral rules as completely true or false. This makes it seem like morality is based on human agreements and ideas, not absolute truths.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objective Section -->
+  <section id="objective" class="section objective-section">
+    <div class="container">
+      <h2 class="section-title">Objective</h2>
+      <p class="section-subtitle">Morality that exists independently of personal opinion or culture.</p>
+      <div class="card-grid">
+        <div class="card"><div class="card-icon blue">🛡️</div><h3>Universal Moral Rules</h3><p>Even though cultures around the world are very different, most agree that things like murder, stealing, and lying are wrong. This shows that some moral rules are not just random opinions, but may be basic truths about right and wrong.</p></div>
+        <div class="card"><div class="card-icon blue">📈</div><h3>Moral Progress</h3><p>When societies end slavery or give people more rights, we call that moral progress. This only makes sense if there is a real standard of what's "better." If there wasn't, these changes would just be people's opinions, not true improvement.</p></div>
+        <div class="card"><div class="card-icon blue">🧠</div><h3>Reason and Moral Duties</h3><p>Philosophers like Kant believe that morality is based on reason (clear thinking). By thinking carefully and logically, people can figure out what is right and wrong. This means morality is not only about feelings or traditions—it's about rules that make sense for everyone.</p></div>
+        <div class="card"><div class="card-icon blue">💓</div><h3>Moral Feelings (Intuitions)</h3><p>A lot of people just know deep down that some things—like torturing an innocent person for fun—are wrong, without needing proof. This natural sense of right and wrong suggests there's a real moral truth that humans can recognize.</p></div>
+        <div class="card"><div class="card-icon blue">⛪</div><h3>God or Higher Power as the Basis for Morality</h3><p>For people who believe in God or some higher power, morality comes from a perfect lawgiver or an unchanging order in the universe. This gives morality a strong foundation that doesn't depend on people's opinions or cultures.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Section -->
+  <section id="comparison" class="section comparison-section">
+    <div class="container">
+      <h2 class="section-title">What We Think</h2>
+      <div class="comparison-grid">
+        <div id="subjective-card" class="comparison-card subjective" style="grid-column: 1 / -1; max-width: 1000px; margin: 0 auto; padding: 3rem; font-size: 1.1rem; color: #000000;">
+          <p>We believe morality is subjective as it can depend on the situation.<br><br>
+          <strong>Stealing:</strong> Usually wrong, but what if it's medicine to save a sick family member?<br>
+          <strong>Lying:</strong> Often bad, but in the Bible, Rahab lied to soldiers to protect two spies.<br>
+          <strong>Killing:</strong> The Ten Commandments say "Do not kill," yet God helped His people win wars, which led to enemies dying.<br><br>
+          These examples show that right and wrong can change based on circumstances and perspective.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conclusion Section -->
+  <section id="conclusion" class="section conclusion-section">
+    <div class="container">
+      <h2 class="section-title">Conclusion</h2>
+      <p class="section-subtitle">That's the end of our presentation. Thank you for listening, and we're happy to answer any questions you might have.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Morality. Exploring the depths of morality.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Initialize Lucide icons when the page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+
+    let currentView = 'both';
+    function toggleComparison() {
+      const button = document.querySelector('.toggle-button');
+      const subjectiveCard = document.getElementById('subjective-card');
+      const objectiveCard = document.getElementById('objective-card');
+
+      if (currentView === 'both') {
+        currentView = 'subjective';
+        objectiveCard.classList.add('hidden');
+        button.textContent = 'Show Objective Only';
+        button.style.background = 'var(--pastel-pink)';
+      } else if (currentView === 'subjective') {
+        currentView = 'objective';
+        subjectiveCard.classList.add('hidden');
+        objectiveCard.classList.remove('hidden');
+        button.textContent = 'Show Both Views';
+        button.style.background = 'var(--pastel-blue)';
+      } else {
+        currentView = 'both';
+        subjectiveCard.classList.remove('hidden');
+        objectiveCard.classList.remove('hidden');
+        button.textContent = 'Show Subjective Only';
+        button.style.background = 'var(--pastel-lavender)';
+      }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.navigation');
+      if (window.scrollY > 50) {
+        nav.style.background = 'rgba(255, 255, 255, 0.98)';
+        nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+      } else {
+        nav.style.background = 'rgba(255, 255, 255, 0.95)';
+        nav.style.boxShadow = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
